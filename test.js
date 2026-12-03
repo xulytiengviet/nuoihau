@@ -13,3 +13,4 @@ assert.equal(P.products.filter(x=>! /^(BB|GH|NCS|HVCH)/.test(x[0])).length,12);
 for(const m of P.missions){assert.ok(m[4]>=1&&m[5]<=42&&m[4]<=m[5]);for(const id of m[7].split(' '))assert.ok(P.products.some(x=>x[0]===id));}
 new Function(fs.readFileSync('app.js','utf8'));new Function(fs.readFileSync('model.html','utf8').match(/<script>\s*([\s\S]*?)<\/script>/)[1]);
 console.log('R01 consistency and JavaScript syntax checks passed');
+const X=require('./register.js');assert.equal(X.evidence.length,44);assert.equal(X.costs.length,31);assert.equal(X.costs.reduce((a,x)=>a+x[5],0),1100);for(const m of P.missions)assert.equal(X.costs.filter(x=>x[1]===m[0]).reduce((a,x)=>a+x[5],0),m[3]-m[2]);

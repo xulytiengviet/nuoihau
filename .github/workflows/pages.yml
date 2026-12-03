@@ -26,7 +26,7 @@ jobs:
       - name: Prepare public static files
         run: |
           mkdir -p _site
-          cp index.html app.js data.js style.css model.html LICENSE _site/
+          cp index.html app.js data.js style.css model.html register.js trace.html LICENSE _site/
           cp -r seahub-demo _site/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
